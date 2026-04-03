@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Qureshi Waffle Store</title>
+
+<style>
+body{
+ margin:0;
+ font-family:'Segoe UI', sans-serif;
+ background: linear-gradient(135deg,#fff3e0,#ffe0b2);
+ scroll-behavior:smooth;
+}
+
+/* HEADER */
+header{
+ background: linear-gradient(to right,#8B4513,#ff9800);
+ padding:20px;
+ text-align:center;
+ color:white;
+ font-size:35px;
+ font-weight:bold;
+ letter-spacing:2px;
+ box-shadow:0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* HERO SECTION (CLEAR VERSION) */
+.hero{
+ height:350px;
+ background:
+ linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+ url('images/chocolate.webp');
+ background-size:cover;
+ background-position:center;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ color:white;
+}
+
+.hero h1{
+ font-size:45px;
+ margin:0;
+ text-shadow:3px 3px 15px rgba(0,0,0,0.9);
+}
+
+.hero button{
+ margin-top:20px;
+ padding:12px 25px;
+ border:none;
+ border-radius:30px;
+ background:#ff9800;
+ color:white;
+ font-size:16px;
+ cursor:pointer;
+ transition:0.3s;
+}
+
+.hero button:hover{
+ background:#e65100;
+ transform:scale(1.1);
+}
+
+/* NAVIGATION */
+nav{
+ text-align:center;
+ padding:15px;
+ background:white;
+ box-shadow:0 3px 10px rgba(0,0,0,0.1);
+}
+
+nav button{
+ margin:8px;
+ padding:10px 20px;
+ border:none;
+ border-radius:30px;
+ background:#ff9800;
+ color:white;
+ cursor:pointer;
+ transition:0.3s;
+ font-weight:bold;
+}
+
+nav button:hover{
+ background:#e65100;
+ transform:scale(1.1);
+}
+
+/* PRODUCTS GRID */
+#products{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ padding:30px;
+ gap:20px;
+}
+
+.product{
+ width:240px;
+ background:white;
+ padding:15px;
+ border-radius:20px;
+ box-shadow:0 8px 20px rgba(0,0,0,0.2);
+ transition:0.4s;
+ text-align:center;
+}
+
+.product:hover{
+ transform:translateY(-10px);
+ box-shadow:0 15px 25px rgba(0,0,0,0.3);
+}
+
+.product img{
+ width:100%;
+ height:180px;
+ border-radius:15px;
+ object-fit:cover;
+}
+
+.product h3{
+ margin:10px 0 5px;
+}
+
+.product p{
+ font-weight:bold;
+ color:#e65100;
+}
+
+.product button{
+ background:#4CAF50;
+ border:none;
+ padding:8px 15px;
+ border-radius:20px;
+ color:white;
+ cursor:pointer;
+ transition:0.3s;
+}
+
+.product button:hover{
+ background:#2e7d32;
+}
+
+/* CART */
+#cartBox{
+ background:white;
+ margin:20px auto;
+ padding:20px;
+ width:60%;
+ border-radius:20px;
+ box-shadow:0 10px 20px rgba(0,0,0,0.2);
+ display:none;
+}
+
+/* FOOTER */
+footer{
+ text-align:center;
+ padding:15px;
+ background:#8B4513;
+ color:white;
+ margin-top:30px;
+}
+
+/* PAGES */
+.page{
+ display:none;
+ padding:20px;
+ text-align:center;
+}
+
+.active{
+ display:block;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+🧇 Qureshi Waffle Store
+</header>
+
+<div class="hero">
+<div>
+<h1>Fresh • Crispy • Delicious 🔥</h1>
+<button onclick="showHome()">Order Now</button>
+</div>
+</div>
+
+<nav>
+<button onclick="showHome()">Home</button>
+<button onclick="showAbout()">About</button>
+<button onclick="showSpecial()">Special</button>
+<button onclick="openCart()">Cart 🛒</button>
+</nav>
+
+<div id="homePage" class="page active">
+<div id="products"></div>
+</div>
+
+<div id="aboutPage" class="page">
+<h2>About Qureshi Waffle Store 🧇</h2>
+
+<p>
+At Qureshi Waffle Store, we serve fresh, crispy and delicious waffles made with love ❤️.
+Our mission is to make your day sweeter with every bite!
+</p>
+
+<h3>📍 Address:</h3>
+<p>
+Shop No. 12, Linking Road,<br>
+Bandra West,<br>
+Mumbai, Maharashtra – 400050
+</p>
+
+<h3>📞 Contact Number:</h3>
+<p>+91 98765 43210</p>
+
+<h3>🕒 Opening Hours:</h3>
+<p>Monday – Sunday : 10:00 AM – 11:00 PM</p>
+
+</div>
+
+<div id="specialPage" class="page">
+<h2>Special Offers 🔥</h2>
+<p>Buy 2 Get 1 Free</p>
+<p>Weekend Family Combo</p>
+<p>Special Discount on Chocolate Waffle</p>
+</div>
+
+<div id="cartBox"></div>
+
+<footer>
+© 2026 Qureshi Waffle Store | Mumbai 🍫
+</footer>
+
+<script>
+let products = [
+{id:1, name:"Chocolate Waffle", price:120, image:"images/chocolate.webp"},
+{id:2, name:"Strawberry Waffle", price:130, image:"images/strawberry.webp"},
+{id:3, name:"Nutella Waffle", price:150, image:"images/nutella.webp"},
+{id:4, name:"Blueberry Waffle", price:140, image:"images/blueberry.webp"},
+{id:5, name:"Banana Waffle", price:110, image:"images/banana.webp"},
+{id:6, name:"Oreo Waffle", price:160, image:"images/oreo.webp"},
+{id:7, name:"Caramel Waffle", price:145, image:"images/caramel.webp"},
+{id:8, name:"Ice Cream Waffle", price:180, image:"images/icecream.webp"},
+{id:9, name:"Classic Butter Waffle", price:100, image:"images/classic.webp"},
+{id:10, name:"KitKat Waffle", price:170, image:"images/kitkat.webp"}
+];
+
+function showProducts(){
+ let output="";
+ products.forEach(p=>{
+ output+=`
+ <div class="product">
+ <img src="${p.image}">
+ <h3>${p.name}</h3>
+ <p>₹${p.price}</p>
+ <button onclick="addCart(${p.id})">Add to Cart</button>
+ </div>`;
+ });
+ document.getElementById("products").innerHTML=output;
+}
+
+function addCart(id){
+ let cart=JSON.parse(localStorage.getItem("cart"))||[];
+ let product=products.find(p=>p.id==id);
+ cart.push(product);
+ localStorage.setItem("cart",JSON.stringify(cart));
+ alert("Added to Cart 🛒");
+ showCart();
+}
+
+function showCart(){
+ let cart=JSON.parse(localStorage.getItem("cart"))||[];
+ let output="<h2>My Cart 🛒</h2>";
+ let total=0;
+
+ cart.forEach((item,index)=>{
+ output+=`
+ <p>${item.name} - ₹${item.price}
+ <button onclick="removeCart(${index})">Remove</button></p>`;
+ total+=item.price;
+ });
+
+ output+=`<h3>Total: ₹${total}</h3>`;
+ document.getElementById("cartBox").innerHTML=output;
+}
+
+function removeCart(index){
+ let cart=JSON.parse(localStorage.getItem("cart"))||[];
+ cart.splice(index,1);
+ localStorage.setItem("cart",JSON.stringify(cart));
+ showCart();
+}
+
+function openCart(){
+ document.getElementById("cartBox").style.display="block";
+ showCart();
+}
+
+function showHome(){ hideAll(); document.getElementById("homePage").classList.add("active"); }
+function showAbout(){ hideAll(); document.getElementById("aboutPage").classList.add("active"); }
+function showSpecial(){ hideAll(); document.getElementById("specialPage").classList.add("active"); }
+
+function hideAll(){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+}
+
+showProducts();
+</script>
+
+</body>
+</html>
